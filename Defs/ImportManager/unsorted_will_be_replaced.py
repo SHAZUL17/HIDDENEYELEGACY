@@ -34,7 +34,14 @@ from subprocess import Popen as run_background_command
 from time import sleep as wait
 from urllib import request as url_request
 from zipfile import ZipFile
-from pgrep import pgrep as check_process
+import subprocess
+
+def check_process(process_name):
+	try:
+		output = subprocess.check_output(['pgrep', '-f', process_name])
+		return True if output else False
+	except subprocess.CalledProcessError:
+		return False
 
 import requests
 import signal
